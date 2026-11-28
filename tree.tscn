@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dyettfqppxqu2"]
+
+[ext_resource type="PackedScene" uid="uid://dkk0nvd8y8ce4" path="res://pine_tree_218poly.glb" id="1_brfkd"]
+
+[node name="TreeTemplate" type="Node3D" unique_id=831814788]
+
+[node name="Tree_01" parent="." unique_id=1292264252 instance=ExtResource("1_brfkd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8)

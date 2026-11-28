@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://57ii1ue5fst7"]
+
+[ext_resource type="Texture2D" uid="uid://bdh4mwxmpsj6w" path="res://glasshouse_sunset_4k.exr" id="1_c7s6e"]
+[ext_resource type="Texture2D" uid="uid://xl31wjliquvl" path="res://Grass003_2K-PNG/Grass003_2K-PNG_Color.png" id="2_p5pve"]
+[ext_resource type="PackedScene" uid="uid://buvbqjt01ovst" path="res://player.tscn" id="2_wijl4"]
+[ext_resource type="PackedScene" uid="uid://iaitg2gb4f0i" path="res://backdrop_mountain_for_games_or_other_projects_gltf/scene.gltf" id="3_e0an3"]
+[ext_resource type="Texture2D" uid="uid://cmhigg2eergo" path="res://Grass003_2K-PNG/Grass003_2K-PNG_NormalGL.png" id="3_urblq"]
+[ext_resource type="Texture2D" uid="uid://cyjtv2g42fwks" path="res://Grass003_2K-PNG/Grass003_2K-PNG_Roughness.png" id="4_iw27f"]
+[ext_resource type="Script" uid="uid://q2h3nua8pm4l" path="res://trees.gd" id="7_05x41"]
+[ext_resource type="PackedScene" uid="uid://dyettfqppxqu2" path="res://tree.tscn" id="7_71pa8"]
+[ext_resource type="PackedScene" uid="uid://cssbmwp0e23as" path="res://rock_07_4k.blend/rock_07_4k.blend" id="9_gqbix"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1jwd3"]
+panorama = ExtResource("1_c7s6e")
+
+[sub_resource type="Sky" id="Sky_86i1s"]
+sky_material = SubResource("PanoramaSkyMaterial_1jwd3")
+
+[sub_resource type="Environment" id="Environment_enwvm"]
+background_mode = 2
+sky = SubResource("Sky_86i1s")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_umq6e"]
+albedo_texture = ExtResource("2_p5pve")
+roughness_texture = ExtResource("4_iw27f")
+normal_enabled = true
+normal_texture = ExtResource("3_urblq")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_8526k"]
+size = Vector3(1000, 1, 1000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8526k"]
+size = Vector3(1000, 1, 1000)
+
+[node name="Map" type="Node3D" unique_id=1223912658]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1280083260]
+environment = SubResource("Environment_enwvm")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=792462552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1746069306]
+material_override = SubResource("StandardMaterial3D_umq6e")
+mesh = SubResource("BoxMesh_8526k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1309650527]
+shape = SubResource("BoxShape3D_8526k")
+
+[node name="Player" parent="." unique_id=1601941439 instance=ExtResource("2_wijl4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8918335, 0)
+
+[node name="Mountains" type="Node3D" parent="." unique_id=1004559527]
+
+[node name="Mountain_01" parent="Mountains" unique_id=404718322 instance=ExtResource("3_e0an3")]
+transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, 403.644, 0, 0)
+
+[node name="Mountain_02" parent="Mountains" unique_id=781736020 instance=ExtResource("3_e0an3")]
+transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, -403.6, 0, 0)
+
+[node name="Mountain_03" parent="Mountains" unique_id=1141776703 instance=ExtResource("3_e0an3")]
+transform = Transform3D(-1.7484556e-06, 0, 40, 0, 40, 0, -40, 0, -1.7484556e-06, 0, 0, -403.6)
+
+[node name="Mountain_04" parent="Mountains" unique_id=1158682968 instance=ExtResource("3_e0an3")]
+transform = Transform3D(-1.7484556e-06, 0, -40, 0, 40, 0, 40, 0, -1.7484556e-06, 0, 0, 403.6)
+
+[node name="Mountain_05" parent="Mountains" unique_id=764405394 instance=ExtResource("3_e0an3")]
+transform = Transform3D(28.284271, 0, 28.284271, 0, 40, 0, -28.284271, 0, 28.284271, 403.6, 0, -403.6)
+
+[node name="Mountain_06" parent="Mountains" unique_id=1351916785 instance=ExtResource("3_e0an3")]
+transform = Transform3D(-28.284271, 0, 28.284271, 0, 40, 0, -28.284271, 0, -28.284271, -403.6, 0, -403.6)
+
+[node name="Mountain_07" parent="Mountains" unique_id=108637213 instance=ExtResource("3_e0an3")]
+transform = Transform3D(-28.284273, 0, -28.284267, 0, 40, 0, 28.284267, 0, -28.284273, -403.6, 0, 403.6)
+
+[node name="Mountain_08" parent="Mountains" unique_id=1941704544 instance=ExtResource("3_e0an3")]
+transform = Transform3D(28.284266, 0, -28.284275, 0, 40, 0, 28.284275, 0, 28.284266, 403.6, 0, 403.6)
+
+[node name="Trees" type="Node3D" parent="." unique_id=90490272]
+script = ExtResource("7_05x41")
+tree_scene = ExtResource("7_71pa8")
+
+[node name="TreeTemplate" parent="Trees" unique_id=831814788 instance=ExtResource("7_71pa8")]
+
+[node name="Rocks" type="Node3D" parent="." unique_id=1338145179]
+
+[node name="RockTemplate" type="Node3D" parent="Rocks" unique_id=393595396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 5)
+
+[node name="rock_07_4k" parent="Rocks/RockTemplate" unique_id=994426614 instance=ExtResource("9_gqbix")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)

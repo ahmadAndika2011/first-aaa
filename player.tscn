@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://buvbqjt01ovst"]
+
+[ext_resource type="PackedScene" uid="uid://dpqjkyft30gbi" path="res://Unreal-Godot/UAL1_Standard.glb" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://c2wgsua07dm28" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8526k"]
+radius = 0.35
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=1601941439]
+collision_layer = 3
+script = ExtResource("1_onrkg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=854396191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_8526k")
+
+[node name="Visual" parent="." unique_id=584442901 instance=ExtResource("1_4flbx")]
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=928040311]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 1.5, 0)
+
+[node name="SpringArm" type="SpringArm3D" parent="CameraPivot" unique_id=239238101]
+spring_length = 4.0
+margin = 1.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm" unique_id=325777408]
+current = true
+fov = 70.0
